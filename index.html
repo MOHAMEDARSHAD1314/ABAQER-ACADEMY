@@ -890,6 +890,26 @@ object-fit: contain;
 
 <body>
 
+<!-- 3D FLOATING ARABIC LETTERS -->
+<div class="arabic-background" aria-hidden="true">
+  <span>ا</span>
+  <span>ب</span>
+  <span>ت</span>
+  <span>ث</span>
+  <span>ج</span>
+  <span>ح</span>
+  <span>خ</span>
+  <span>د</span>
+  <span>ر</span>
+  <span>س</span>
+  <span>م</span>
+  <span>ن</span>
+  <span>ق</span>
+  <span>ك</span>
+  <span>و</span>
+  <span>ي</span>
+</div>
+
   <!-- HEADER -->
 
  
@@ -3353,6 +3373,106 @@ box-sizing: border-box;
 
   .faq-contact h3 {
     font-size: 21px;
+  }
+}
+
+/* ===== 3D FLOATING ARABIC BACKGROUND ===== */
+
+.arabic-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  perspective: 1000px;
+}
+
+.arabic-background span {
+  position: absolute;
+  display: block;
+  color: rgba(216, 182, 106, 0.16);
+  font-family: 'Amiri', serif;
+  font-size: clamp(35px, 5vw, 75px);
+  font-weight: bold;
+  text-shadow:
+    0 0 10px rgba(216, 182, 106, 0.3),
+    0 0 25px rgba(216, 182, 106, 0.15);
+  animation: arabicFloat 14s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.arabic-background span:nth-child(1) {
+  left: 5%; top: 15%; animation-delay: 0s;
+}
+.arabic-background span:nth-child(2) {
+  left: 20%; top: 65%; animation-delay: 2s;
+}
+.arabic-background span:nth-child(3) {
+  left: 35%; top: 25%; animation-delay: 4s;
+}
+.arabic-background span:nth-child(4) {
+  left: 50%; top: 75%; animation-delay: 1s;
+}
+.arabic-background span:nth-child(5) {
+  left: 65%; top: 15%; animation-delay: 3s;
+}
+.arabic-background span:nth-child(6) {
+  left: 80%; top: 60%; animation-delay: 5s;
+}
+.arabic-background span:nth-child(7) {
+  left: 90%; top: 25%; animation-delay: 2s;
+}
+.arabic-background span:nth-child(8) {
+  left: 12%; top: 85%; animation-delay: 4s;
+}
+.arabic-background span:nth-child(9) {
+  left: 40%; top: 50%; animation-delay: 6s;
+}
+.arabic-background span:nth-child(10) {
+  left: 72%; top: 85%; animation-delay: 3s;
+}
+.arabic-background span:nth-child(11) {
+  left: 25%; top: 10%; animation-delay: 5s;
+}
+.arabic-background span:nth-child(12) {
+  left: 55%; top: 40%; animation-delay: 1s;
+}
+.arabic-background span:nth-child(13) {
+  left: 85%; top: 45%; animation-delay: 4s;
+}
+.arabic-background span:nth-child(14) {
+  left: 45%; top: 90%; animation-delay: 2s;
+}
+.arabic-background span:nth-child(15) {
+  left: 8%; top: 45%; animation-delay: 6s;
+}
+.arabic-background span:nth-child(16) {
+  left: 68%; top: 35%; animation-delay: 5s;
+}
+
+@keyframes arabicFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: translate3d(20px, -35px, 60px)
+      rotateY(35deg) rotateX(15deg);
+  }
+  50% {
+    transform: translate3d(-15px, -65px, 100px)
+      rotateY(70deg) rotateX(-15deg);
+  }
+  75% {
+    transform: translate3d(25px, -25px, 40px)
+      rotateY(35deg) rotateX(10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arabic-background span {
+    animation: none;
   }
 }
 
