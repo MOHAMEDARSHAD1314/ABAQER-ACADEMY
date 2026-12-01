@@ -949,6 +949,22 @@ object-fit: contain;
 
  
 <section class="hero" id="home">
+  
+<div class="hero-arabic-3d" aria-hidden="true">
+  <span>ا</span>
+  <span>ب</span>
+  <span>ت</span>
+  <span>ج</span>
+  <span>ح</span>
+  <span>م</span>
+  <span>ن</span>
+  <span>ق</span>
+  <span>ع</span>
+  <span>ي</span>
+  <span>هـ</span>
+  <span>ل</span>
+</div>
+
   <div class="container hero-content">
 
     <div class="hero-label">
@@ -3472,6 +3488,66 @@ box-sizing: border-box;
 
 @media (prefers-reduced-motion: reduce) {
   .arabic-background span {
+    animation: none;
+  }
+}
+
+/* PREMIUM 3D ARABIC HERO EFFECT */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-arabic-3d {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1000px;
+}
+
+.hero-arabic-3d span {
+  position: absolute;
+  color: rgba(216, 182, 106, 0.38);
+  font-family: 'Amiri', serif;
+  font-size: clamp(55px, 8vw, 110px);
+  font-weight: bold;
+  text-shadow:
+    2px 3px 0 rgba(120, 85, 25, 0.7),
+    0 0 15px rgba(216, 182, 106, 0.35),
+    0 0 35px rgba(216, 182, 106, 0.2);
+  animation: heroArabicMove 12s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.hero-arabic-3d span:nth-child(1) { top: 8%; left: 5%; }
+.hero-arabic-3d span:nth-child(2) { top: 35%; left: 15%; animation-delay: 2s; }
+.hero-arabic-3d span:nth-child(3) { top: 70%; left: 7%; animation-delay: 4s; }
+.hero-arabic-3d span:nth-child(4) { top: 12%; left: 35%; animation-delay: 1s; }
+.hero-arabic-3d span:nth-child(5) { top: 65%; left: 32%; animation-delay: 3s; }
+.hero-arabic-3d span:nth-child(6) { top: 20%; left: 55%; animation-delay: 5s; }
+.hero-arabic-3d span:nth-child(7) { top: 75%; left: 58%; animation-delay: 2s; }
+.hero-arabic-3d span:nth-child(8) { top: 10%; left: 80%; animation-delay: 4s; }
+.hero-arabic-3d span:nth-child(9) { top: 45%; left: 88%; animation-delay: 1s; }
+.hero-arabic-3d span:nth-child(10) { top: 78%; left: 85%; animation-delay: 3s; }
+.hero-arabic-3d span:nth-child(11) { top: 40%; left: 70%; animation-delay: 5s; }
+.hero-arabic-3d span:nth-child(12) { top: 85%; left: 43%; animation-delay: 2s; }
+
+@keyframes heroArabicMove {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(20px, -35px, 70px)
+      rotateY(45deg) rotateX(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arabic-3d span {
     animation: none;
   }
 }
